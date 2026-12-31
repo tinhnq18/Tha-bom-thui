@@ -7,16 +7,53 @@ Người chơi vào vai một cô bé đánh rắm ở bến xe buýt sao cho kh
 
 Cái vui nằm ở ba việc: đi tới đúng chỗ, canh đúng lúc và đổ tội cho người khác.
 
-1. Cô bé ăn món của ván này, rồi ra bến chờ xe, bụng đầy hơi dần.
-2. Quan sát xem ai đang ở bến và chuyện gì sắp xảy ra.
+1. Cô bé ăn món của ván này, rồi ra bến chờ xe. Bụng tự đầy hơi dần, má và bụng phồng theo.
+2. Quan sát xem ai đang nhìn và tiếng gì sắp vang lên.
 3. Kéo ngón tay để cô bé đi tới chỗ thích hợp, ví dụ cạnh chú đang ngủ gật.
-4. Giữ ngón tay để nén hơi. Giữ càng lâu, điểm càng cao nhưng tiếng càng to.
-5. Thả tay để xả đúng lúc có tình huống tốt. Không chờ được thì bấm một lượt hỗ trợ.
-6. Khói lan ra, mọi người nhăn mặt tìm thủ phạm. Cô bé làm mặt tỉnh, rồi tìm cơ hội tiếp theo.
+4. Giữ ngón tay để xả khi có tiếng ồn. Giữ càng lâu, tiếng rắm càng to.
+5. Thả tay để ngừng ngay khi tiếng ồn tắt hoặc có người quay sang nhìn.
+6. Không chờ được thì bấm một lượt hỗ trợ.
 
-- **Qua ván:** chuyến xe của cô bé tới mà chưa bị lộ.
-- **Bị lộ:** thanh nghi ngờ đầy. Xả to lúc yên tĩnh hoặc lúc có người đang nhìn thì thanh này tăng nhanh.
-- **Nén quá lâu:** hơi tự xổ ra rất to, gần như chắc chắn bị nghi.
+**Qua ván:** trụ được 1 phút tới khi xe đến.
+
+**Thua ván** khi một trong ba điều này xảy ra:
+
+- **Bụng đầy:** hơi chạm mức 100 thì nổ thật to.
+- **Hết 3 tim:** xả lúc có người nhìn thì mất 1 tim và phải ngừng ngay.
+- **Nghi ngờ đầy:** xả to lúc bến yên tĩnh làm thanh nghi ngờ tăng nhanh, đầy thanh là lộ.
+
+### Hơi trong bụng
+
+Bụng chứa tối đa 100 hơi và tự đầy dần trong suốt ván. Đầu ván bụng đã có sẵn 40 hơi, tính trong số hơi của món ăn. Người chơi phải xả bớt để bụng không chạm 100. Mỗi lần xả vừa giảm hơi vừa được điểm.
+
+| Lượng hơi của món | Tổng hơi trong 1 phút | Phải xả ít nhất |
+| --- | --- | --- |
+| Ít | 180 đến 190 | khoảng 85 |
+| Vừa | 210 đến 225 | khoảng 120 |
+| Nhiều | 245 | khoảng 146 |
+| Rất nhiều | 300 | khoảng 201 |
+
+| Mùi của món | Điểm cho mỗi hơi xả ra |
+| --- | --- |
+| Thơm nhẹ | 1 |
+| Hơi thối | 2 |
+| Thối | 3 |
+| Rất thối | 4 |
+| Cực thối | 5 |
+| Kinh hoàng | 6 |
+
+Điểm này còn được nhân x1, x2 hoặc x3 theo tình huống. Các con số là tạm, sẽ chỉnh sau khi chơi thử.
+
+## Người canh chừng
+
+Ai có dấu mắt trên đầu là đang nhìn. Ván càng cao, họ nhìn càng lâu.
+
+| Người | Cách gây khó |
+| --- | --- |
+| Chị xem điện thoại, bà cụ, cậu bé | Thỉnh thoảng ngẩng lên nhìn khoảng 2 giây |
+| Bác bảo vệ | Đi tuần qua lại, thấy những gì ở phía trước mặt |
+| Bạn thân, từ ván 2 | Chạy tới đứng cạnh cô bé vài giây. Đi ra xa thì xả được |
+| Chú ngủ gật | Bị đổ tội 2 lần thì tỉnh giấc 5 giây, đứng cạnh sẽ bị thấy |
 
 ## Tình huống để xả
 
@@ -24,7 +61,7 @@ Bến xe lúc nào cũng có chuyện xảy ra. Người chơi phải nhận ra 
 
 | Nhóm | Tình huống | Tác dụng |
 | --- | --- | --- |
-| Có tiếng che | Xe buýt thắng “xììì”, xe máy nẹt pô, xe tải bóp còi, loa bán bánh mì, em bé khóc, chú ngồi cạnh hắt hơi | Không ai nghe thấy |
+| Có tiếng che | Xe buýt thắng “xììì”, xe máy nẹt pô, xe tải bóp còi, loa bán bánh mì, em bé khóc, chú ngồi cạnh hắt hơi, chó sủa, điện thoại kêu | Không ai nghe thấy |
 | Mọi người nhìn chỗ khác | Xe tới ai cũng ùa ra cửa, túi cam rơi lăn khắp đường, hai người cãi nhau giành chỗ ngồi | Không ai nhìn cô bé |
 | Có người chịu tội thay | Chú ngủ gật, con chó nằm cạnh, xe rác vừa chạy qua, người đang ăn bún đậu mắm tôm | Mọi người nghi người khác |
 | Mùi bị cuốn đi | Gió thổi mạnh, xe buýt xả khói đen lúc chạy đi | Khói tan nhanh |
@@ -42,7 +79,7 @@ Càng khớp nhiều yếu tố, điểm càng cao:
 
 | Ván | Món ăn | Mùi | Lượng hơi | Nét riêng |
 | --- | --- | --- | --- | --- |
-| 1 | Dứa | Thơm nhẹ | Ít | Khói vàng, mọi người hít hà |
+| 1 | Dứa | Thơm nhẹ | Ít | Khói hồng nhạt, mọi người hít hà |
 | 2 | Chuối | Thơm nhẹ | Ít | Khói cong như trái chuối |
 | 3 | Sữa chua | Thơm nhẹ | Vừa | Tiếng lụp bụp nhỏ |
 | 4 | Bắp luộc | Hơi thối | Vừa | Nổ lốp bốp như bắp rang |
@@ -72,13 +109,13 @@ Càng khớp nhiều yếu tố, điểm càng cao:
 Ván 12, ở bến xe buýt, món trứng luộc:
 
 1. **Ăn:** cô bé ăn trứng luộc, bụng kêu ọc ọc. Màn hình hiện mức mùi “Rất thối”.
-2. **Ra bến:** có 5 người đang chờ xe, một chú ngủ gật trên ghế. Hiện 3 nhiệm vụ đang mở.
-3. **Chọn chỗ:** người chơi kéo cô bé tới ngồi cạnh chú ngủ gật.
-4. **Nén hơi:** giữ ngón tay, má cô bé phồng lên, mặt đỏ dần.
-5. **Xả hoàn hảo:** xe buýt thắng “xììì”, mọi người ùa ra cửa, thả tay. Điểm nhân 3.
-6. **Đổ tội:** cả bến bịt mũi quay sang nhìn chú ngủ gật. Cô bé làm mặt tỉnh.
-7. **Gay cấn:** bụng lại căng mà bến im phăng phắc. Người chơi bấm Tiếng sấm rồi xả.
-8. **Kết ván:** chuyến xe của cô bé tới mà chưa lộ thì qua ván. Nếu lộ, cả bến cùng chỉ vào cô bé.
+2. **Ra bến:** hơi trong bụng bắt đầu ở mức 40, xe tới sau 60 giây. Hiện nhiệm vụ đang mở.
+3. **Chọn chỗ:** người chơi kéo cô bé tới đứng cạnh chú ngủ gật.
+4. **Canh tiếng:** chú chó nhổm dậy, sắp sủa. Bụng đã lên 55.
+5. **Xả hoàn hảo:** chó sủa “gâu gâu”, không ai nhìn, giữ tay để xả. Hơi xuống 25, điểm nhân 3.
+6. **Đổ tội:** chó ngừng sủa, thả tay. Cả bến bịt mũi quay sang nhìn chú ngủ gật.
+7. **Gay cấn:** bụng lên 85 mà bến im phăng phắc. Người chơi bấm Tiếng sấm rồi xả.
+8. **Kết ván:** xe tới mà bụng chưa đầy và chưa bị lộ thì qua ván.
 9. **Nhận thưởng:** tính nhiệm vụ, lên level, nhận lượt hỗ trợ, rồi hé lộ món ăn của ván sau.
 
 ## Lượt hỗ trợ
@@ -87,7 +124,7 @@ Lượt hỗ trợ là phần thưởng chính: bấm một cái là có ngay ti
 
 | Hỗ trợ | Che được | Kéo dài | Nên dùng khi |
 | --- | --- | --- | --- |
-| Tiếng còi | Tiếng vừa | 1 giây | Cần xả gấp, thả tay thật đúng lúc |
+| Tiếng còi | Tiếng vừa | 1 giây | Cần xả gấp một ít |
 | Tiếng mưa | Tiếng nhỏ và vừa | 5 giây | Xả nhiều lần liền hoặc dùng kiểu Kéo dài |
 | Tiếng sấm | Mọi tiếng, cả Nổ to | 2 giây | Bụng căng hết cỡ, muốn ăn điểm lớn |
 
@@ -111,18 +148,16 @@ Ví dụ nhiệm vụ:
 - Qua một ván mà thanh nghi ngờ chưa tới một nửa
 - Để chú ngủ gật bị nghi oan 2 lần
 
-| Level | Tổng điểm cần | Mở khóa | Lượt hỗ trợ được thưởng | Đồ trang trí phòng |
-| --- | --- | --- | --- | --- |
-| 1 | 0 | Kiểu Xì nhẹ, Tiếng còi | 1 Tiếng còi | Căn phòng trống |
-| 2 | 100 | Bụng chứa nhiều hơi hơn | 2 Tiếng còi | Ghế |
-| 3 | 250 | Kiểu Nổ to, Tiếng mưa | 1 Tiếng mưa | Bàn |
-| 4 | 450 | Cô bé đi nhanh hơn | 2 Tiếng mưa | Giường |
-| 5 | 700 | Kiểu Kéo dài, Tiếng sấm | 1 Tiếng sấm | Tủ |
-| 6 | 1.000 | Thanh nghi ngờ giảm nhanh hơn | 2 Tiếng còi, 2 Tiếng mưa | Đèn |
-| 7 | 1.400 | Kiểu Báo động giả | 2 Tiếng sấm | Tranh treo tường |
-| 8 | 1.900 | Được dùng 2 lượt hỗ trợ mỗi ván | 2 lượt mỗi loại | Cúp vàng |
-
-Bàn, ghế, giường, tủ là quà phụ để bày phòng cô bé, không ảnh hưởng đến cách chơi.
+| Level | Tổng điểm cần | Mở khóa | Lượt hỗ trợ được thưởng |
+| --- | --- | --- | --- |
+| 1 | 0 | Kiểu Xì nhẹ, Tiếng còi | 1 Tiếng còi |
+| 2 | 100 | Bụng chứa nhiều hơi hơn | 2 Tiếng còi |
+| 3 | 250 | Kiểu Nổ to, Tiếng mưa | 1 Tiếng mưa |
+| 4 | 450 | Cô bé đi nhanh hơn | 2 Tiếng mưa |
+| 5 | 700 | Kiểu Kéo dài, Tiếng sấm | 1 Tiếng sấm |
+| 6 | 1.000 | Thanh nghi ngờ giảm nhanh hơn | 2 Tiếng còi, 2 Tiếng mưa |
+| 7 | 1.400 | Kiểu Báo động giả | 2 Tiếng sấm |
+| 8 | 1.900 | Được dùng 2 lượt hỗ trợ mỗi ván | 2 lượt mỗi loại |
 
 Các mốc điểm, số lượt và thời gian che là số tạm, sẽ chỉnh lại sau khi chơi thử.
 
@@ -148,7 +183,7 @@ Cả game diễn ra ở một bến xe buýt. Khung giờ thay đổi sau mỗi 
 
 Game hài kiểu hoạt hình, cả nhà cùng cười được.
 
-Nhân vật chính là một cô bé có gương mặt ngây thơ. Càng nén hơi, má càng phồng và mặt càng đỏ; xả xong thì tỉnh bơ như không có gì.
+Nhân vật chính là một cô bé có gương mặt ngây thơ. Bụng càng đầy hơi, má càng phồng và mặt càng đỏ; xả xong thì tỉnh bơ như không có gì.
 
 - **Khói:** mỗi kiểu rắm có hình và màu riêng, nhìn là biết vùng nào đang thúi.
 - **Mọi người:** nhăn mặt, bịt mũi, quạt tay, đổ lỗi cho nhau.
@@ -168,10 +203,9 @@ Bản thô chỉ để trả lời một câu: đi tới chỗ, canh lúc và đ
 - 3 nhiệm vụ, xong cả 3 thì được 1 lượt Tiếng còi
 - Hình vẽ đơn giản, vài tiếng xì hơi
 
-Level, tiếng mưa, tiếng sấm, các khung giờ khác và đồ trang trí phòng làm sau khi bản thô được duyệt.
+Level, tiếng mưa, tiếng sấm và các khung giờ khác làm sau khi bản thô được duyệt.
 
 ## Cần chốt
 
-- [ ] Giữ bàn, ghế, giường, tủ làm quà phụ hay bỏ hẳn?
 - [ ] Cô bé tên gì?
 - [ ] Mỗi ván dùng 1 lượt hỗ trợ có hợp lý không?
