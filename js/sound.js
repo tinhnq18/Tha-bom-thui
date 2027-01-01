@@ -45,6 +45,8 @@ export const play = {
   caught: () => { note(520, 260, 0, 0.18, 'square', 0.09); note(390, 180, 0.17, 0.3, 'square', 0.09); },
   win: () => [523, 659, 784, 1047].forEach((f, i) => note(f, f, i * 0.12, 0.24, 'triangle', 0.14)),
   lose: () => [392, 330, 262, 196].forEach((f, i) => note(f, f * 0.96, i * 0.19, 0.28, 'triangle', 0.14)),
+  bite: () => { hiss(0.13, 0.22); note(240, 120, 0, 0.09, 'triangle', 0.16); },
+  rumble: () => [0, 0.2, 0.42].forEach((a, i) => note(95 + i * 14, 62, a, 0.24, 'sine', 0.35)),
   burst: () => { hiss(0.7, 0.35); note(150, 45, 0, 0.8, 'sawtooth', 0.3); }
 };
 export function release(on, held, t) {

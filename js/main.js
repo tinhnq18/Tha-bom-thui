@@ -4,6 +4,7 @@ import { Round } from './rules.js';
 import { makeScene } from './scene.js';
 import { makePeople } from './people.js';
 import { makeGirl } from './girl.js';
+import { makeFood } from './food.js';
 import * as sound from './sound.js';
 
 const $ = id => document.getElementById(id), game = $('game');
@@ -23,8 +24,11 @@ const ENDINGS = {
   thang: ['Không ai biết!', 'Xe tới rồi, bụng vẫn êm'],
   no: ['Nổ mất rồi!', 'Bụng đầy 100 hơi. Nhớ xả bớt khi qua mức 70'],
   lo: ['Lộ rồi!', 'Xả to lúc yên tĩnh nên cả bến nghi ngờ'],
-  bat: ['Bị bắt gặp!', 'Hết 3 tim. Thấy dấu mắt thì thả tay ngay']
+  bat: ['Bị bắt gặp!', 'Hết 3 tim. Thấy mắt lim dim là chuẩn bị thả tay']
 };
+
+const SMELLS = ['Thơm nhẹ', 'Hơi thối', 'Thối', 'Rất thối', 'Cực thối', 'Kinh hoàng'];
+const CLOUD = on => `<svg viewBox="0 0 24 24"><path d="M6.500 18a4.500 4.500 0 0 1 .3-9 6 6 0 0 1 11 1.200A4 4 0 0 1 18 18Z" fill="${on ? '#a98fd3' : '#e6dff0'}"/></svg>`;
 
 /* Lưu tiến độ trên máy người chơi */
 const store = { round: 0, horns: 1, knowsRules: false };
@@ -34,12 +38,12 @@ const save = () => { try { localStorage.setItem('tha-bom-thui', JSON.stringify(s
 async function start() {
   const [foods, rules] = await Promise.all(['mon-an', 'luat'].map(f => fetch(`data/${f}.json`).then(r => { if (!r.ok) throw new Error(f); return r.json(); })));
   if (!(store.round >= 0 && store.round < foods.length)) store.round = 0;
-  const world = makeScene(game), people = makePeople(world.scene), girl = makeGirl(world.scene);
+  const world = makeScene(game), people = makePeople(world.scene), girl = makeGirl(world.scene), meal = makeFood(girl.root);
 
   let screen = 'home', round = null, last = null, t = 0, stink = 0, paused = false, usedHorn = false;
-  let goal = -0.9, hold = false, puffIn = 0, sayLeft = 0, taskLeft = 0, endIn = 0, hudIn = 0;
+  let goal = -0.9, hold = false, puffIn = 0, sayLeft = 0, taskLeft = 0, endIn = 0, hudIn = 0, eating = null, rumbled = false, waiting = null;
   const keys = {}, look = new T.Vector3(-0.9, 1.85, 1.5), eye = new T.Vector3(-0.9, 2.5, 12.4), v = new T.Vector3();
-  const VIEWS = { home: [2.5, 12.4, 1.85, 1.5], play: [4.2, 17.4, 2.75, 0], end: [2.7, 13, 0.35, 1.6] };
+  const VIEWS = { home: [2.5, 12.4, 1.85, 1.5], eat: [2.35, 9.6, 1.85, 2], play: [4.2, 17.4, 2.75, 0], end: [2.7, 13, 0.35, 1.6] };
   const food = () => foods[store.round];
 
   const say = text => { if (!text) return; $('say').textContent = text; $('say').classList.add('on'); sayLeft = 1.4; };
@@ -51,7 +55,24 @@ async function start() {
     world.sign.visible = name !== 'home';
     world.party(name === 'end' && last?.result === 'thang');
     if (name !== 'play') { hold = false; $('shout').style.opacity = 0; }
+    if (name !== 'eat') { meal.clear(); eating = null; }
     if (name === 'home') { goal = girl.root.position.x = -0.9; round = null; world.clearSmoke(); $('playNote').textContent = store.round ? `Ván ${store.round + 1}: ${food().ten}` : ''; }
+  }
+  // Cảnh ăn đầu ván. Chơi lại ván cũ thì vào thẳng, khỏi xem lại
+  function eat() {
+    if (!store.knowsRules) { waiting = eat; $('rules').showModal(); return; }
+    const f = food(), n = store.round + 1;
+    round = null;
+    goal = girl.root.position.x = -0.9;
+    world.clearSmoke();
+    $('eatNo').textContent = `Ván ${n}, cô bé ăn`;
+    $('eatName').textContent = f.ten;
+    $('smellName').textContent = f.mui;
+    $('smellDots').innerHTML = SMELLS.map((_, i) => CLOUD(i <= SMELLS.indexOf(f.mui))).join('');
+    $('newbie').textContent = n === rules.baoVe.tuVan ? 'Coi chừng: bác bảo vệ bắt đầu đi tuần!' : n === rules.banThan.tuVan ? 'Coi chừng: bạn thân hay chạy tới đứng cạnh!' : '';
+    show('eat');
+    meal.serve(f.hinh, f.khoi);
+    rumbled = false;
   }
   function begin() {
     round = new Round({ food: food(), number: store.round + 1, rules });
@@ -65,8 +86,6 @@ async function start() {
     $('tip').textContent = 'Kéo để đi, giữ để xả';
     $('tip').classList.remove('off');
     horns(); task(); show('play'); hud();
-    say(`${food().ten}: ${food().mui.toLowerCase()}`);
-    if (!store.knowsRules) { paused = true; $('rules').showModal(); }
   }
   function finish() {
     last = round;
@@ -88,12 +107,12 @@ async function start() {
   }
 
   /* Nút bấm */
-  $('play').onclick = () => { sound.wake(); begin(); };
-  $('next').onclick = begin;
+  $('play').onclick = () => { sound.wake(); eat(); };
+  $('next').onclick = () => { if (last.result === 'thang') eat(); else begin(); };
   $('home').onclick = () => show('home');
   $('openRules').onclick = () => $('rules').showModal();
   $('closeRules').onclick = () => $('rules').close();
-  $('rules').addEventListener('close', () => { store.knowsRules = true; save(); paused = false; });
+  $('rules').addEventListener('close', () => { store.knowsRules = true; save(); paused = false; const go = waiting; waiting = null; go?.(); });
   $('pause').onclick = () => { paused = !paused; hold = false; $('tip').textContent = paused ? 'Đang tạm dừng' : 'Kéo để đi, giữ để xả'; $('tip').classList.toggle('off', !paused); };
   $('sound').onclick = () => { const on = $('sound').getAttribute('aria-pressed') !== 'true'; $('sound').setAttribute('aria-pressed', on); sound.setMuted(!on); };
   $('horn').onclick = () => {
@@ -109,6 +128,7 @@ async function start() {
   const lift = () => { clearTimeout(timer); lastX = null; dragging = hold = false; };
   game.addEventListener('pointerdown', e => {
     sound.wake();
+    if (screen === 'eat') { begin(); return; }
     if (screen !== 'play' || paused || e.target.closest('button,dialog')) return;
     fromX = lastX = e.clientX; dragging = false;
     clearTimeout(timer); timer = setTimeout(press, 150);
@@ -123,6 +143,7 @@ async function start() {
   addEventListener('pointercancel', lift);
   game.oncontextmenu = e => e.preventDefault();
   addEventListener('keydown', e => {
+    if (screen === 'eat' && e.code === 'Space') { e.preventDefault(); begin(); return; }
     if (screen !== 'play' || $('rules').open) return;
     if (e.code === 'Space' && !e.target.closest('button')) { e.preventDefault(); if (!e.repeat) press(); }
     keys[e.key] = true;
@@ -197,6 +218,12 @@ async function start() {
         if ((hudIn -= d) <= 0) { hudIn = 0.1; hud(); }
       } else if ((endIn -= d) <= 0) finish();
     }
+    if (screen === 'eat') {
+      eating = meal.update(d);
+      if (eating?.bit) sound.play.bite();
+      if (eating?.rumble && !rumbled) { rumbled = true; sound.play.rumble(); say('Ọc ọc…'); }
+      if (eating?.done) begin();
+    }
     sound.release(!!round?.releasing && !paused, round?.held || 0, t);
     stink = Math.max(0, stink - d);
     if (sayLeft > 0 && (sayLeft -= d) <= 0) $('say').classList.remove('on');
@@ -205,7 +232,7 @@ async function start() {
     const inPlay = screen === 'play', cx = inPlay ? Math.max(-2.7, Math.min(2.7, x)) : x, [ey, ez, ly, lz] = VIEWS[screen], k = Math.min(1, d * 4);
     eye.lerp(v.set(cx, ey, ez), k); look.lerp(v.set(cx, ly, lz), k);
     world.camera.position.copy(eye); world.camera.lookAt(look);
-    girl.update(d, t, { x: goal, gas: inPlay ? round.gas : 0, moving, pose: screen === 'home' ? 'chao' : inPlay ? 'choi' : last.result === 'thang' ? 'thang' : 'thua' });
+    girl.update(d, t, { x: goal, gas: inPlay ? round.gas : eating?.rumble ? 45 : 0, moving, eat: screen === 'eat' ? eating : null, pose: screen === 'home' ? 'chao' : screen === 'eat' ? 'an' : inPlay ? 'choi' : last.result === 'thang' ? 'thang' : 'thua' });
     people.update(d, t, { round: inPlay ? round : null, girlX: x, stink, moving });
     world.update(d, t, { busAge: inPlay ? round.busAge : null, girlX: x, moving });
     shout();
@@ -213,13 +240,14 @@ async function start() {
   }
 
   // Biểu tượng con mắt trong bảng luật
-  $('eyeIcon').src = people.by.lady.mark.material.map.image.toDataURL();
+  $('eyeIcon').src = people.marks.open.toDataURL();
+  $('sleepyIcon').src = people.marks.sleepy.toDataURL();
   world.setTime('sang');
   $('loading').remove();
   game.classList.add('ready');
   show('home');
   requestAnimationFrame(frame);
-  if (window.__test) window.__test({ get round() { return round; }, get screen() { return screen; }, go: n => { goal = n; }, hold: on => { hold = on; }, store, setTime: world.setTime });
+  if (window.__test) window.__test({ get round() { return round; }, get screen() { return screen; }, go: n => { goal = n; }, hold: on => { hold = on; }, eat, store, setTime: world.setTime });
 }
 
 start().catch(e => { console.error(e); $('loading').textContent = window.WebGLRenderingContext ? 'Không mở được game. Bạn tải lại trang thử nhé.' : 'Máy này không hỗ trợ hình 3D.'; });

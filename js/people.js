@@ -29,6 +29,15 @@ const eyeMark = texture(128, 128, c => {
   c.fillStyle = '#4d3d5c'; c.beginPath(); c.arc(64, 56, 15, 0, 7); c.fill();
 });
 
+// Mắt lim dim: sắp nhìn, còn kịp thả tay
+const sleepyMark = texture(128, 128, c => {
+  c.fillStyle = '#a494d0'; c.beginPath(); c.arc(64, 56, 50, 0, 7); c.fill();
+  c.beginPath(); c.moveTo(46, 96); c.lineTo(64, 126); c.lineTo(82, 96); c.fill();
+  c.fillStyle = '#fff'; c.beginPath(); c.ellipse(64, 56, 36, 23, 0, 0, Math.PI); c.fill();
+  c.strokeStyle = '#4d3d5c'; c.lineWidth = 8; c.lineCap = 'round'; c.beginPath(); c.moveTo(28, 56); c.lineTo(100, 56); c.stroke();
+  c.fillStyle = '#4d3d5c'; c.beginPath(); c.arc(64, 56, 15, 0, Math.PI); c.fill();
+});
+
 function person(scene, o) {
   const root = group(scene, o.x, 0, o.z), body = group(root, 0, o.sit ? 0.35 : 0, 0);
   root.scale.setScalar(o.size || 1);
@@ -109,9 +118,10 @@ export function makePeople(scene) {
     friend.root.visible = !!round && round.friend.on && round.friend.state !== 'away';
     if (round) { guard.root.position.x = round.guard.x; friend.root.position.x = round.friend.x; }
     all.forEach((p, k) => {
-      const x = p.root.position.x, dx = girlX - x, sees = !!round?.watching[p.id], blaming = round?.blameTime > 0 && p !== uncle;
-      ease(p, 'notice', sees ? 1 : 0, d, 10);
-      p.mark.scale.setScalar(Math.max(0.001, p.notice * 0.72 * (1 + Math.sin(t * 6) * 0.05 * moving)));
+      const x = p.root.position.x, dx = girlX - x, sees = !!round?.watching[p.id], about = !sees && !!round?.soon[p.id], blaming = round?.blameTime > 0 && p !== uncle;
+      ease(p, 'notice', sees ? 1 : about ? 0.68 : 0, d, 12);
+      if (sees || about) p.mark.material.map = sees ? eyeMark : sleepyMark;
+      p.mark.scale.setScalar(Math.max(0.001, p.notice * 0.72 * (1 + Math.sin(t * (about ? 14 : 6)) * (about ? 0.12 : 0.05) * moving)));
       const pinch = stink > 0 && p !== uncle && Math.abs(dx) < 3.4;             // bịt mũi
       ease(p.arms[0].rotation, 'x', pinch ? -2.35 : 0, d);
       ease(p.arms[0].rotation, 'z', pinch ? 0.3 : -0.2, d);
@@ -143,5 +153,5 @@ export function makePeople(scene) {
     tail.rotation.z = -0.6 + Math.sin(t * 10) * 0.35 * moving;
     dogHead.rotation.z = Math.sin(t * 1.1) * 0.12 * moving;
   }
-  return { update, by, dog };
+  return { update, by, dog, marks: { open: eyeMark.image, sleepy: sleepyMark.image } };
 }

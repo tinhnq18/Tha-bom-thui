@@ -68,8 +68,8 @@ export function makeGirl(scene) {
   const hairBow = bow(head, 0.3, 0.62, 0.3, 1.25, -0.32);
 
   let full = 0, speed = 0;
-  // pose: 'chao' (màn đầu), 'choi', 'thang', 'thua'
-  function update(d, t, { x, gas, pose, moving }) {
+  // pose: 'chao' (màn đầu), 'an', 'choi', 'thang', 'thua'. eat: trạng thái cảnh ăn từ food.js
+  function update(d, t, { x, gas, pose, moving, eat }) {
     const step = Math.max(-d * 4.2, Math.min(d * 4.2, x - root.position.x));
     root.position.x += step;
     ease({ get s() { return speed; }, set s(v) { speed = v; } }, 's', d ? step / d : 0, d, 10);
@@ -82,10 +82,12 @@ export function makeGirl(scene) {
     belly.position.z = 0.08 + full * 0.12;
     skin.color.copy(calm).lerp(red, lose ? 0.55 : full * 0.7);
     face.color.copy(skin.color);
-    cheeks.forEach((c, i) => { const k = 0.2 + full * 0.13; c.scale.set(k, k * 0.92, k); c.position.set((i ? 1 : -1) * (0.3 + full * 0.08), -0.2, 0.25 + full * 0.06); c.visible = full > 0.01; });
-    smile.visible = full < 0.15 && !win && !lose;
+    const munch = eat?.chew ? 0.5 + 0.5 * Math.sin(t * 17) : 0, puffed = Math.max(full, eat?.chew ? 0.28 + munch * 0.14 : 0);
+    cheeks.forEach((c, i) => { const k = 0.2 + puffed * 0.13; c.scale.set(k, k * 0.92, k); c.position.set((i ? 1 : -1) * (0.3 + puffed * 0.08), -0.2, 0.25 + puffed * 0.06); c.visible = puffed > 0.01; });
+    if (eat?.rumble) belly.scale.multiplyScalar(1 + Math.sin(t * 24) * 0.045 * moving);
+    smile.visible = full < 0.15 && !win && !lose && !eat?.chew;
     mouth.visible = !smile.visible;
-    mouth.scale.set(0.0975 * (1 - full * 0.55), win ? 0.085 : 0.041 * (1 + full * 0.3), 0.03);
+    mouth.scale.set(0.0975 * (1 - full * 0.55), win ? 0.085 : eat?.chew ? 0.02 + munch * 0.03 : 0.041 * (1 + full * 0.3), 0.03);
 
     root.position.y = win ? Math.abs(Math.sin(t * 5)) * 0.22 * moving : 0;
     body.scale.y = 1 + Math.sin(t * 2.4) * 0.012 * moving;
@@ -93,7 +95,7 @@ export function makeGirl(scene) {
     ease(head.rotation, 'x', lose ? 0.28 : 0, d);
     head.rotation.z = pose === 'chao' ? Math.sin(t * 1.3) * 0.07 * moving : 0;
     hairBow.rotation.z = -0.32 + Math.sin(t * 2.4) * 0.04 * moving;
-    arms.forEach((a, i) => { const s = i ? 1 : -1; ease(a.rotation, 'z', win ? s * 2.6 : pose === 'chao' && i ? 2.3 + Math.sin(t * 7) * 0.3 * moving : s * (0.22 + full * 0.45), d); });
+    arms.forEach((a, i) => { const s = i ? 1 : -1; ease(a.rotation, 'x', eat?.reach ? -1.35 - (eat.lift || 0) * 0.55 : 0, d, 10); ease(a.rotation, 'z', win ? s * 2.6 : pose === 'chao' && i ? 2.3 + Math.sin(t * 7) * 0.3 * moving : eat?.reach ? -s * 0.28 : s * (0.22 + full * 0.45), d); });
     brows.forEach((b, i) => ease(b.rotation, 'z', Math.PI / 2 + (i ? 1 : -1) * (full > 0.15 || lose ? -0.45 : -0.16), d));
     const blink = t % 3.4 < 0.12 ? 0.1 : full > 0.75 ? 0.35 : 1;
     eyes.forEach(e => { e.scale.y = blink; });

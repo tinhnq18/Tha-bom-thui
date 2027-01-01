@@ -28,10 +28,10 @@ Bụng chứa tối đa 100 hơi và tự đầy dần trong suốt ván. Đầu
 
 | Lượng hơi của món | Tổng hơi trong 1 phút | Phải xả ít nhất |
 | --- | --- | --- |
-| Ít | 180 đến 190 | khoảng 85 |
-| Vừa | 210 đến 225 | khoảng 120 |
-| Nhiều | 245 | khoảng 146 |
-| Rất nhiều | 300 | khoảng 201 |
+| Ít | 180 đến 200 | khoảng 90 |
+| Vừa | 235 đến 265 | khoảng 150 |
+| Nhiều | 295 | khoảng 196 |
+| Rất nhiều | 330 | khoảng 231 |
 
 | Mùi của món | Điểm cho mỗi hơi xả ra |
 | --- | --- |
@@ -46,14 +46,14 @@ Bụng chứa tối đa 100 hơi và tự đầy dần trong suốt ván. Đầu
 
 ## Người canh chừng
 
-Ai có dấu mắt trên đầu là đang nhìn. Ván càng cao, họ nhìn càng lâu.
+Mắt lim dim màu tím là sắp nhìn, mắt mở màu hồng là đang nhìn. Người chơi có khoảng 1 giây báo trước và 0,6 giây để thả tay trước khi mất tim. Ván đầu, mọi người không ngẩng lên nhìn lúc có tiếng ồn; ván càng cao càng hay nhìn đúng lúc đó.
 
-| Người | Cách gây khó |
-| --- | --- |
-| Chị xem điện thoại, bà cụ, cậu bé | Thỉnh thoảng ngẩng lên nhìn khoảng 2 giây |
-| Bác bảo vệ | Đi tuần qua lại, thấy những gì ở phía trước mặt |
-| Bạn thân, từ ván 2 | Chạy tới đứng cạnh cô bé vài giây. Đi ra xa thì xả được |
-| Chú ngủ gật | Bị đổ tội 2 lần thì tỉnh giấc 5 giây, đứng cạnh sẽ bị thấy |
+| Người | Từ ván | Cách gây khó |
+| --- | --- | --- |
+| Chị xem điện thoại, bà cụ, cậu bé | 1 | Lần lượt ngẩng lên nhìn, mỗi lúc chỉ một người |
+| Chú ngủ gật | 1 | Bị đổ tội 2 lần thì tỉnh giấc 5 giây, đứng cạnh sẽ bị thấy |
+| Bác bảo vệ | 2 | Đi tuần qua lại, thấy những gì ở phía trước mặt |
+| Bạn thân | 4 | Chạy tới đứng cạnh cô bé vài giây. Đi ra xa thì xả được |
 
 ## Tình huống để xả
 
@@ -76,6 +76,8 @@ Càng khớp nhiều yếu tố, điểm càng cao:
 ## Món ăn quyết định độ khó
 
 Đầu mỗi ván, cô bé ăn một món riêng do game định sẵn, không món nào lặp lại. Ván càng cao, món càng gây mùi: khói lan rộng hơn, lâu tan hơn và mọi người nghi nhanh hơn, đổi lại điểm mỗi lần xả cao hơn.
+
+**Cảnh ăn:** trước mỗi ván mới, cô bé ăn món đó khoảng 4 giây, cắn 3 miếng rồi bụng kêu ọc ọc. Màn hình hiện tên món, mức mùi và người mới xuất hiện. Chạm để bỏ qua. Thua rồi chơi lại thì vào thẳng ván.
 
 | Ván | Món ăn | Mùi | Lượng hơi | Nét riêng |
 | --- | --- | --- | --- | --- |

@@ -21,7 +21,10 @@ export class Round {
     this.releasing = false;
     this.locked = false;          // bị bắt gặp: phải nhấc tay mới xả tiếp được
     this.immune = 0;
-    this.watching = {};
+    this.watching = {};           // ai đang nhìn
+    this.soon = {};               // ai sắp nhìn: báo trước cho người chơi kịp thả tay
+    this.looker = null;           // mỗi lúc chỉ một người đứng chờ ngẩng lên: { id, phase, left }
+    this.nextLook = rules.nguoiNhin.lanDau;
     this.guard = { x: rules.baoVe.den, dir: -1, wait: 0, on: number >= rules.baoVe.tuVan };
     this.friend = { x: 8, state: 'away', timer: rules.banThan.lanDau, on: number >= rules.banThan.tuVan };
     this.resetRelease();
@@ -51,7 +54,7 @@ export class Round {
 
     this.stepNoise(d, out);
     this.stepWalkers(d, x, out);
-    this.stepWatchers(x);
+    this.stepWatchers(d, x);
     this.stepRelease(d, x, hold, out);
 
     if (this.gas >= R.bung.toiDa) this.finish('no', out);
@@ -112,15 +115,34 @@ export class Round {
     }
   }
 
-  stepWatchers(x) {
-    const R = this.rules, harder = 1 + R.khoHonMoiVan * (this.number - 1), calm = this.blameTime <= 0;
-    for (const p of R.nguoiNhin)
-      this.watching[p.id] = calm && this.t > 2 && (this.t + p.lech) % p.moi < p.trongGiay * harder;
+  stepWatchers(d, x) {
+    const R = this.rules, L = R.nguoiNhin, n = this.number - 1, calm = this.blameTime <= 0;
+    this.watching = {};
+    this.soon = {};
+    if (!this.looker) {
+      // Ván đầu mọi người nhường lúc có tiếng ồn; ván càng cao càng ít nhường
+      if ((this.nextLook -= d) <= 0) {
+        const yields = this.noise && this.rng() < Math.max(0, 1 - L.botNhuongMoiVan * n);
+        if (yields) this.nextLook = 0.8;
+        else this.looker = { id: L.ai[Math.floor(this.rng() * L.ai.length)], phase: 'soon', left: L.baoTruoc };
+      }
+    } else if ((this.looker.left -= d) <= 0) {
+      if (this.looker.phase === 'soon') Object.assign(this.looker, { phase: 'look', left: L.nhinGiay * (1 + R.khoHonMoiVan * n) });
+      else { this.looker = null; this.nextLook = (L.nghi[0] + this.rng() * (L.nghi[1] - L.nghi[0])) / (1 + R.khoHonMoiVan * n); }
+    }
+    if (this.looker && calm) (this.looker.phase === 'look' ? this.watching : this.soon)[this.looker.id] = true;
+
     const g = this.guard, gx = x - g.x;
-    this.watching.guard = g.on && calm && Math.abs(gx) < R.baoVe.nhinXa && gx * g.dir > -0.4;
+    if (g.on && calm) {
+      const ahead = gx * g.dir > -0.3 && !g.wait, far = Math.abs(gx);
+      if (ahead && far < R.baoVe.nhinXa) this.watching.guard = true;
+      else if (ahead && far < R.baoVe.nhinXa + 1 || g.wait > 0 && g.wait < 0.9 && gx * -g.dir > 0 && far < R.baoVe.nhinXa) this.soon.guard = true;
+    }
     const f = this.friend;
-    this.watching.friend = f.on && f.state !== 'away' && f.state !== 'leaving' && Math.abs(x - f.x) < R.banThan.nhinXa;
-    this.watching.uncle = this.awake > 0 && Math.abs(x - R.chuNguGat.x) < R.chuNguGat.nhinXa;
+    if (f.on && f.state === 'coming' && Math.abs(x - f.x) < 4) this.soon.friend = true;
+    if (f.on && f.state === 'here' && Math.abs(x - f.x) < R.banThan.nhinXa) { this.watching.friend = true; delete this.soon.friend; }
+    if (this.awake > 0 && Math.abs(x - R.chuNguGat.x) < R.chuNguGat.nhinXa)
+      (this.awake > R.chuNguGat.thucTrongGiay - 0.8 ? this.soon : this.watching).uncle = true;
   }
 
   get watchers() { return Object.keys(this.watching).filter(k => this.watching[k]); }
