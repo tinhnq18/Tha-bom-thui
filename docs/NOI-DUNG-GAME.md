@@ -16,11 +16,10 @@ Cái vui nằm ở ba việc: đi tới đúng chỗ, canh đúng lúc và đổ
 
 **Qua ván:** trụ được 1 phút tới khi xe đến.
 
-**Thua ván** khi một trong ba điều này xảy ra:
+**Thua ván** khi một trong hai điều này xảy ra:
 
 - **Bụng đầy:** hơi chạm mức 100 thì nổ thật to.
-- **Hết 3 tim:** xả lúc có người nhìn thì mất 1 tim và phải ngừng ngay.
-- **Nghi ngờ đầy:** xả to lúc bến yên tĩnh làm thanh nghi ngờ tăng nhanh, đầy thanh là lộ.
+- **Hết 3 tim:** bị nhìn thấy lúc đang xả, hoặc xả lâu lúc bến yên tĩnh, thì mất 1 tim và phải ngừng ngay.
 
 ### Hơi trong bụng
 
@@ -28,9 +27,9 @@ Bụng chứa tối đa 100 hơi và tự đầy dần trong suốt ván. Đầu
 
 | Lượng hơi của món | Tổng hơi trong 1 phút | Phải xả ít nhất |
 | --- | --- | --- |
-| Ít | 180 đến 200 | khoảng 90 |
-| Vừa | 235 đến 265 | khoảng 150 |
-| Nhiều | 295 | khoảng 196 |
+| Ít | 200 đến 230 | khoảng 100 đến 130 |
+| Vừa | 275 đến 285 | khoảng 175 đến 185 |
+| Nhiều | 290 | khoảng 190 |
 | Rất nhiều | 330 | khoảng 231 |
 
 | Mùi của món | Điểm cho mỗi hơi xả ra |
@@ -46,16 +45,30 @@ Bụng chứa tối đa 100 hơi và tự đầy dần trong suốt ván. Đầu
 
 ## Người canh chừng
 
-Mắt lim dim màu tím là sắp nhìn, mắt mở màu hồng là đang nhìn. Người chơi có khoảng 1 giây báo trước và 0,6 giây để thả tay trước khi mất tim. Ván đầu, mọi người không ngẩng lên nhìn lúc có tiếng ồn; ván càng cao càng hay nhìn đúng lúc đó.
+Mắt lim dim màu tím là sắp nhìn, mắt mở màu hồng là đang nhìn. Trước khi hết an toàn luôn có báo trước gần 1 giây, và người chơi có thêm 0,4 giây để thả tay trước khi mất tim.
 
 | Người | Từ ván | Cách gây khó |
 | --- | --- | --- |
 | Chị xem điện thoại, bà cụ, cậu bé | 1 | Lần lượt ngẩng lên nhìn, mỗi lúc chỉ một người |
 | Chú ngủ gật | 1 | Bị đổ tội 2 lần thì tỉnh giấc 5 giây, đứng cạnh sẽ bị thấy |
-| Bác bảo vệ | 2 | Đi tuần qua lại, thấy những gì ở phía trước mặt |
-| Bạn thân | 4 | Chạy tới đứng cạnh cô bé vài giây. Đi ra xa thì xả được |
+| Bác bảo vệ | 4 | Có mặt ở ván 4 và 5, đứng trú mưa và chờ có điện cùng cả bến |
+| Bạn thân | 3 | Chỉ có ở ván 3, chơi đèn xanh đèn đỏ: quay lưng đếm rồi quay phắt lại |
 
 ## Tình huống để xả
+
+Mỗi ván là một tình huống đời thường, có nhịp riêng. Món ăn chỉ quyết định bụng đầy nhanh hay chậm.
+
+| Ván | Tình huống | Lúc xả | Lúc phải nhịn |
+| --- | --- | --- | --- |
+| 1 | Bến buổi sáng | Chó sủa, điện thoại reo, xe buýt thắng | Có người ngẩng lên nhìn |
+| 2 | Một hai ba, cười! | Hô “Ba!”, cả bến nhìn máy ảnh | Chụp xong, mọi người nhìn quanh. Coi chừng đếm “Hai rưỡi” |
+| 3 | Đèn xanh đèn đỏ | Bạn thân quay lưng, úp mặt đếm | Bạn quay phắt lại |
+| 4 | Trú mưa | Mưa to hoặc có sấm | Mưa ngớt, bến yên tĩnh |
+| 5 | Cúp điện | Đèn tắt, không ai thấy gì | Đèn sáng lại |
+
+**Tín hiệu chung:** viền màn hình xanh là xả được, viền hồng là phải nhịn, viền hồng nháy là sắp hết an toàn. Đầu ván có một thẻ hình và một câu nói luật của ván đó.
+
+### Ý tưởng cho các ván sau
 
 Bến xe lúc nào cũng có chuyện xảy ra. Người chơi phải nhận ra tình huống tốt và tránh tình huống bẫy.
 
@@ -147,7 +160,7 @@ Ví dụ nhiệm vụ:
 
 - Xả 3 lần liền không ai biết
 - Xả đúng lúc xe buýt thắng “xììì”
-- Qua một ván mà thanh nghi ngờ chưa tới một nửa
+- Qua một ván mà còn đủ 3 tim
 - Để chú ngủ gật bị nghi oan 2 lần
 
 | Level | Tổng điểm cần | Mở khóa | Lượt hỗ trợ được thưởng |
@@ -157,7 +170,7 @@ Ví dụ nhiệm vụ:
 | 3 | 250 | Kiểu Nổ to, Tiếng mưa | 1 Tiếng mưa |
 | 4 | 450 | Cô bé đi nhanh hơn | 2 Tiếng mưa |
 | 5 | 700 | Kiểu Kéo dài, Tiếng sấm | 1 Tiếng sấm |
-| 6 | 1.000 | Thanh nghi ngờ giảm nhanh hơn | 2 Tiếng còi, 2 Tiếng mưa |
+| 6 | 1.000 | Thêm 1 tim mỗi ván | 2 Tiếng còi, 2 Tiếng mưa |
 | 7 | 1.400 | Kiểu Báo động giả | 2 Tiếng sấm |
 | 8 | 1.900 | Được dùng 2 lượt hỗ trợ mỗi ván | 2 lượt mỗi loại |
 
@@ -198,11 +211,11 @@ Nhân vật chính là một cô bé có gương mặt ngây thơ. Bụng càng 
 Bản thô chỉ để trả lời một câu: đi tới chỗ, canh lúc và đổ tội có vui không.
 
 - 1 nhân vật: cô bé
-- 1 bối cảnh: bến xe buýt buổi sáng, 5 ván với 5 món đầu, từ Dứa đến Khoai lang
-- 4 tình huống: xe buýt thắng “xììì”, mọi người ùa ra cửa, chú ngủ gật chịu tội thay, bến bỗng im phăng phắc
+- 1 bối cảnh: bến xe buýt, 5 ván với 5 món đầu, từ Dứa đến Khoai lang
+- 5 tình huống: bến buổi sáng, chụp ảnh, đèn xanh đèn đỏ, trú mưa, cúp điện
 - 1 kiểu: Xì nhẹ
 - 1 hỗ trợ: Tiếng còi
-- 3 nhiệm vụ, xong cả 3 thì được 1 lượt Tiếng còi
+- 3 sao mỗi ván: qua ván, giữ đủ 3 tim, đổ tội cho chú ngủ gật 2 lần. Đủ 3 sao thì được 1 lượt Tiếng còi
 - Hình vẽ đơn giản, vài tiếng xì hơi
 
 Level, tiếng mưa, tiếng sấm và các khung giờ khác làm sau khi bản thô được duyệt.
