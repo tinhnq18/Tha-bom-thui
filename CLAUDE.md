@@ -11,7 +11,9 @@ Game web 3D, màn hình dọc, chơi bằng một ngón tay. Chủ dự án khô
 ## Kỹ thuật
 - Three.js r147 (`lib/three.min.js`) và JavaScript thuần, không có bước build. Mở qua máy chủ web, không mở file trực tiếp.
 - `js/rules.js` chỉ chứa luật, không vẽ gì. `js/main.js` nối luật với hình, tiếng và giao diện.
-- Số liệu nằm trong `data/`: `mon-an.json` (món ăn), `luat.json` (thời gian, tim, người nhìn, tiếng ồn). Chỉnh độ khó ở đây, không sửa code.
+- Số liệu nằm trong `data/`: `mon-an.json` (món ăn), `luat.json` (thời gian, tim, người nhìn, tiếng ồn), `tinh-huong.json` (5 tình huống và nhịp an toàn/nguy hiểm của từng ván). Chỉnh độ khó ở đây, không sửa code.
+- Mỗi ván là một tình huống đời thường. Viền màn hình xanh là xả được, hồng là phải nhịn. Không có thanh nghi ngờ.
+- Biểu tượng vẽ tay nằm trong `js/icons.js`.
 - Hình dựng bằng khối 3D trong `js/scene.js`, `js/people.js`, `js/girl.js`, `js/food.js`. Bảng màu: xanh dương, hồng, trắng, tím, be, nâu, dịu mắt. Nhân vật nữ mặc đồ hồng.
 - Phải nhẹ cho điện thoại yếu: vật đứng yên thì gộp bằng `mergeStatic`, không thêm hiệu ứng rơi hoặc bay hàng loạt.
 

@@ -8,6 +8,7 @@ const TIMES = {
   sang:  ['#bfd8ef', '#e3e6f2', '#fff3e6', 0.76, '#ffeedd', 0.80, [-7, 9, 9], 0.26, 0],
   trua:  ['#b5d3f2', '#dfe9f5', '#ffffff', 0.84, '#fffaf2', 0.86, [-1.5, 13, 6], 0.10, 0],
   chieu: ['#e6c3d3', '#ecd3d8', '#fbe3e6', 0.68, '#ffcfae', 0.92, [7, 7, 8], 0.34, 0.35],
+  mua:   ['#a9b8cf', '#b9c4d6', '#eef1f8', 0.74, '#dfe6f5', 0.34, [-2, 12, 6], 0, 0.3],
   toi:   ['#4f5a8c', '#5d6696', '#a9b0e0', 0.50, '#c3cbf7', 0.36, [-4, 11, 8], 0.05, 1]
 };
 
@@ -149,22 +150,70 @@ export function makeScene(host) {
   });
   const party = on => paper.forEach((m, i) => { m.visible = on; m.position.set(-3.4 + i * 0.71 % 5, 3 + i * 0.17 % 5, 1 + i * 0.37 % 2.4); });
 
+  /* mưa: một khối duy nhất trượt xuống rồi lặp lại, nên nhẹ máy */
+  const drops = new Float32Array(260 * 12);
+  for (let i = 0; i < 260; i++) {
+    const x = -7 + fixed(i, 11) * 14, y = fixed(i, 12) * 9, z = -1.5 + fixed(i, 13) * 7, len = 0.35 + fixed(i, 14) * 0.3;
+    [0, 9].forEach((up, k) => drops.set([x, y + up, z, x + 0.05, y + up + len, z], i * 12 + k * 6));
+  }
+  const rainShape = new T.BufferGeometry();
+  rainShape.setAttribute('position', new T.BufferAttribute(drops, 3));
+  const rain = new T.LineSegments(rainShape, new T.LineBasicMaterial({ color: '#f4f8ff', transparent: true, opacity: 0, depthWrite: false }));
+  rain.visible = rain.frustumCulled = false;
+  scene.add(rain);
+
+  /* máy ảnh hẹn giờ */
+  const tripod = group(scene, 1.25, 0, 3.5);
+  for (const a of [0.5, 2.6, 4.7]) add(tripod, cylinder(0.025, 0.03, 1.15), '#8a6a5c', Math.cos(a) * 0.17, 0.55, Math.sin(a) * 0.17, null, [-Math.sin(a) * 0.3, 0, Math.cos(a) * 0.3]);
+  add(tripod, box(0.52, 0.36, 0.26, 0.06), '#7f9dcc', 0, 1.24, 0);
+  add(tripod, box(0.2, 0.1, 0.18, 0.03), '#6079ae', 0, 1.46, 0);
+  add(tripod, cylinder(0.12, 0.13, 0.16), '#4d3d5c', 0, 1.24, -0.18, null, [Math.PI / 2, 0, 0]);
+  const blink = ball(tripod, new T.MeshBasicMaterial({ color: '#e288a5' }), 0.045, 0.16, 1.32, 0.14);
+  tripod.visible = false;
+
+  /* vòng hơi quanh cô bé */
+  const ring = group(scene), SEG = 72, arc = new T.RingGeometry(1.36, 1.54, SEG, 1, Math.PI / 2, -Math.PI * 2);
+  const ringBack = new T.Mesh(new T.RingGeometry(1.32, 1.58, SEG, 1), new T.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.75, fog: false, side: T.DoubleSide }));
+  const ringFill = new T.Mesh(arc, new T.MeshBasicMaterial({ color: '#b7a0d5', fog: false, side: T.DoubleSide }));
+  ringFill.position.z = 0.02;
+  ring.add(ringBack, ringFill);
+  ring.visible = false;
+
   /* giờ trong ngày */
   let time = TIMES.sang;
   const tint = new T.Color(), aim = new T.Vector3(), windows = [mat('#93b0d3'), mat('#e8f1fb')];
   windows.forEach(w => { w.emissive.set('#ffdca8'); w.emissiveIntensity = 0; });
   const setTime = name => { time = TIMES[name] || TIMES.sang; };
 
-  function update(d, t, { busAge, girlX, moving }) {
+  let dark = 0, wet = 0, flash = 0;
+  const night = new T.Color('#1d2140');
+  // effects: { dark, rain, tripod, flashing } tùy tình huống của ván
+  function update(d, t, { busAge, girlX, moving, effects = {}, gas = null }) {
     const k = Math.min(1, d * 2.5);
+    dark += ((effects.dark || 0) - dark) * Math.min(1, d * 16);
+    wet += ((effects.rain || 0) - wet) * Math.min(1, d * 4);
+    flash = Math.max(0, flash - d * 2.6);
+    const lit = 1 - dark * 0.8;
+    rain.visible = wet > 0.02;
+    if (rain.visible) { rain.material.opacity = 0.16 + wet * 0.5; rainShape.setDrawRange(0, Math.round(130 + wet * 390) * 2); rain.position.y = -(t * (9 + wet * 7)) % 9 * moving; }
+    tripod.visible = !!effects.tripod;
+    blink.visible = effects.tripod === 'dem' ? t * 6 % 1 < 0.5 : true;
+    ring.visible = gas != null;
+    if (gas != null) {
+      ring.position.set(girlX, 1.62, 1.75);
+      arc.setDrawRange(0, Math.round(Math.min(1, gas / 100) * SEG) * 6);
+      ringFill.material.color.set(gas > 78 ? '#d4577f' : gas > 55 ? '#d79ac0' : '#a58fd0');
+      ring.scale.setScalar(gas > 78 ? 1 + Math.sin(t * 14) * 0.025 * moving : 1);
+    }
     scene.background.lerp(tint.set(time[0]), k);
     scene.fog.color.lerp(tint.set(time[1]), k);
-    sky.color.lerp(tint.set(time[2]), k); ease(sky, 'intensity', time[3], d, 2.5);
-    sun.color.lerp(tint.set(time[4]), k); ease(sun, 'intensity', time[5], d, 2.5);
+    sky.color.lerp(tint.set(time[2]), k); ease(sky, 'intensity', time[3] * lit + flash * 1.1, d, dark > 0.05 || flash ? 22 : 9);
+    sun.color.lerp(tint.set(time[4]), k); ease(sun, 'intensity', time[5] * (1 - dark), d, 14);
+    if (dark > 0.01) { scene.background.lerp(night, dark * 0.5); scene.fog.color.lerp(night, dark * 0.5); }
     sun.position.lerp(aim.set(...time[6]), k);
-    windows.forEach((w, i) => ease(w, 'emissiveIntensity', time[8] * (i ? 0.35 : 0.75), d, 2.5));
-    ease(near, 'intensity', time[8] * 0.95, d, 2.5); near.position.set(girlX - 0.8, 3.6, 6);
-    ease(lamp, 'intensity', time[8] * 1.8, d, 2.5);
+    windows.forEach((w, i) => ease(w, 'emissiveIntensity', time[8] * (i ? 0.35 : 0.75) * (1 - dark), d, 14));
+    ease(near, 'intensity', time[8] * 0.95 * (1 - dark * 0.55), d, 14); near.position.set(girlX - 0.8, 3.6, 6);
+    ease(lamp, 'intensity', time[8] * 1.8 * (1 - dark), d, 16);
     rays.forEach((r, i) => { r.material.color.copy(sun.color); r.material.opacity = time[7] * (0.75 + 0.25 * Math.sin(t * 0.7 + i * 1.7) * moving); r.rotation.z = time[6][0] > 0 ? -0.55 : 0.5; });
     dust.material.opacity = 0.35 + time[7];
     dust.position.set(Math.sin(t * 0.13) * 0.5 * moving, Math.sin(t * 0.25) * 0.3 * moving, 0);
@@ -200,5 +249,19 @@ export function makeScene(host) {
     else return;
     fit();
   };
-  return { scene, camera, sign, puff, clearSmoke, party, setTime, update, lighter, render: () => renderer.render(scene, camera) };
+  // Chụp lại khoảnh khắc quanh cô bé, trả về ảnh nhỏ để hiện cuối ván
+  const shot = document.createElement('canvas'), at = new T.Vector3();
+  shot.width = 300; shot.height = 260;
+  const snap = x => {
+    const ringOn = ring.visible;
+    ring.visible = false;
+    renderer.render(scene, camera);
+    ring.visible = ringOn;
+    const c = renderer.domElement, w = c.width, sw = w * 0.86, sh = sw * 260 / 300;
+    at.set(x, 1.75, 1.2).project(camera);
+    const sx = Math.max(0, Math.min(w - sw, (at.x + 1) / 2 * w - sw / 2)), sy = Math.max(0, Math.min(c.height - sh, (1 - at.y) / 2 * c.height - sh / 2));
+    shot.getContext('2d').drawImage(c, sx, sy, sw, sh, 0, 0, 300, 260);
+    return shot.toDataURL('image/jpeg', 0.85);
+  };
+  return { snap, flash: n => { flash = n; }, scene, camera, sign, puff, clearSmoke, party, setTime, update, lighter, render: () => renderer.render(scene, camera) };
 }

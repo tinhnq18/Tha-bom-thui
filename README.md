@@ -1,10 +1,12 @@
 # Thả bom thúi
 
-Cô bé đang chờ xe buýt mà bụng đầy hơi. Canh lúc có tiếng ồn để xả, đừng để ai biết!
+Cô bé đang chờ xe buýt mà bụng đầy hơi. Mỗi ván là một tình huống khác nhau: canh đúng lúc để xả, đừng để ai biết!
 
 **Cách chơi:** kéo để đi, giữ để xả, thả để ngừng. Trụ 1 phút tới khi xe đến.
 
-**Thua khi:** bụng đầy 100 hơi, mất hết 3 tim vì xả lúc có người nhìn, hoặc thanh nghi ngờ đầy.
+**Tín hiệu:** viền màn hình xanh thì xả, viền hồng thì nhịn.
+
+**Thua khi:** bụng đầy 100 hơi, hoặc mất hết 3 tim vì bị nhìn thấy hay xả lâu lúc yên tĩnh.
 
 Trên máy tính: phím mũi tên để đi, phím cách để xả.
 

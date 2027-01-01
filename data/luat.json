@@ -1,19 +1,16 @@
 {
   "thoiGian": 60,
-  "bung": {"dauVan": 40, "toiDa": 100, "xaMoiGiay": 20},
+  "bung": {"dauVan": 40, "toiDa": 100, "xaMoiGiay": 15},
   "tim": 3,
-  "biNhin": {"toiDaGiay": 0.6, "mienGiay": 2, "tangNghi": 0.15},
-  "nghi": {"tiengTo": 1, "moiNguoiNhin": 0.2, "giamMoiGiay": 0.035, "tiengNhoKhongSao": 0.25},
-  "chuNguGat": {"x": -2.6, "ganDuoi": 1.5, "doToiThiThuc": 2, "thucTrongGiay": 5, "nhinXa": 2},
-  "nguoiNhin": {"ai": ["lady", "gran", "boy"], "lanDau": 4, "nghi": [3.5, 6], "baoTruoc": 1, "nhinGiay": 1.6, "botNhuongMoiVan": 0.3},
-  "khoHonMoiVan": 0.12,
-  "baoVe": {"tuVan": 2, "tu": -4.4, "den": 5, "tocDo": 0.85, "dungGiay": 1.4, "nhinXa": 2.2},
-  "banThan": {"tuVan": 4, "lanDau": 9, "nghiGiay": 11, "tocDo": 3.4, "oLaiGiay": 3.2, "nhinXa": 1.6},
+  "matTim": {"biNhinGiay": 0.4, "toTiengGiay": 0.9, "nguoiMoiGiay": 0.12, "mienGiay": 2},
+  "diem": {"thuong": 1, "anToan": 2, "doToi": 3},
+  "chuNguGat": {"x": -2.3, "ganDuoi": 1.4, "doToiThiThuc": 2, "thucTrongGiay": 5, "nhinXa": 1.9},
+  "nguoiNhin": {"ai": ["lady", "gran", "boy"], "lanDau": 4, "nghi": [3.5, 6], "baoTruoc": 1, "nhinGiay": 1.6, "nhuongTieng": 1},
   "tieng": {
-    "nghi": [0.8, 2.6],
-    "dog": {"bao": 0.9, "dai": 2.1, "che": 0.7, "chu": "Gâu gâu!"},
-    "phone": {"bao": 0.9, "dai": 2.3, "che": 0.6, "chu": "Reng reng!"},
-    "bus": {"bao": 1.8, "dai": 2.4, "che": 0.9, "chu": "Xììì!"},
-    "horn": {"bao": 0, "dai": 1.3, "che": 0.95, "chu": "Tin tin!"}
+    "nghi": [0.8, 2.4],
+    "dog": {"bao": 0.9, "dai": 2.1, "chu": "Gâu gâu!"},
+    "phone": {"bao": 0.9, "dai": 2.3, "chu": "Reng reng!"},
+    "bus": {"bao": 1.8, "dai": 2.4, "chu": "Xììì!"},
+    "horn": {"bao": 0, "dai": 1.6, "chu": "Tin tin!"}
   }
 }

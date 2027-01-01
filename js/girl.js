@@ -69,7 +69,7 @@ export function makeGirl(scene) {
 
   let full = 0, speed = 0;
   // pose: 'chao' (màn đầu), 'an', 'choi', 'thang', 'thua'. eat: trạng thái cảnh ăn từ food.js
-  function update(d, t, { x, gas, pose, moving, eat }) {
+  function update(d, t, { x, gas, pose, moving, eat, grin }) {
     const step = Math.max(-d * 4.2, Math.min(d * 4.2, x - root.position.x));
     root.position.x += step;
     ease({ get s() { return speed; }, set s(v) { speed = v; } }, 's', d ? step / d : 0, d, 10);
@@ -85,7 +85,8 @@ export function makeGirl(scene) {
     const munch = eat?.chew ? 0.5 + 0.5 * Math.sin(t * 17) : 0, puffed = Math.max(full, eat?.chew ? 0.28 + munch * 0.14 : 0);
     cheeks.forEach((c, i) => { const k = 0.2 + puffed * 0.13; c.scale.set(k, k * 0.92, k); c.position.set((i ? 1 : -1) * (0.3 + puffed * 0.08), -0.2, 0.25 + puffed * 0.06); c.visible = puffed > 0.01; });
     if (eat?.rumble) belly.scale.multiplyScalar(1 + Math.sin(t * 24) * 0.045 * moving);
-    smile.visible = full < 0.15 && !win && !lose && !eat?.chew;
+    smile.visible = (full < 0.15 || grin) && !win && !lose && !eat?.chew;
+    smile.scale.setScalar(grin ? 1.7 : 1);
     mouth.visible = !smile.visible;
     mouth.scale.set(0.0975 * (1 - full * 0.55), win ? 0.085 : eat?.chew ? 0.02 + munch * 0.03 : 0.041 * (1 + full * 0.3), 0.03);
 
