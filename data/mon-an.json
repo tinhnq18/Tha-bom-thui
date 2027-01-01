@@ -1,7 +1,7 @@
 [
-  {"ten": "Dứa", "mui": "Thơm nhẹ", "diem": 1, "hoi": 200, "khoi": ["#f0c9d6", "#f6dbe4", "#e6b5c6"], "hinh": "dua"},
-  {"ten": "Chuối", "mui": "Thơm nhẹ", "diem": 1, "hoi": 230, "khoi": ["#ecdfc4", "#f4ead6", "#dccba8"], "hinh": "chuoi"},
-  {"ten": "Sữa chua", "mui": "Thơm nhẹ", "diem": 1, "hoi": 275, "khoi": ["#dfe8f7", "#eef3fb", "#c9d8f0"], "hinh": "suachua"},
-  {"ten": "Bắp luộc", "mui": "Hơi thối", "diem": 2, "hoi": 285, "khoi": ["#d1c0ec", "#e0d4f3", "#bca6df"], "hinh": "bap"},
-  {"ten": "Khoai lang", "mui": "Hơi thối", "diem": 2, "hoi": 290, "khoi": ["#bca6df", "#d1c0ec", "#a990d0"], "hinh": "khoai"}
+  {"ten": "Dứa", "mui": "Thơm nhẹ", "diem": 1, "hoi": 165, "khoi": ["#f0c9d6", "#f6dbe4", "#e6b5c6"], "hinh": "dua"},
+  {"ten": "Chuối", "mui": "Thơm nhẹ", "diem": 1, "hoi": 180, "khoi": ["#ecdfc4", "#f4ead6", "#dccba8"], "hinh": "chuoi"},
+  {"ten": "Sữa chua", "mui": "Thơm nhẹ", "diem": 1, "hoi": 205, "khoi": ["#dfe8f7", "#eef3fb", "#c9d8f0"], "hinh": "suachua"},
+  {"ten": "Bắp luộc", "mui": "Hơi thối", "diem": 2, "hoi": 230, "khoi": ["#d1c0ec", "#e0d4f3", "#bca6df"], "hinh": "bap"},
+  {"ten": "Khoai lang", "mui": "Hơi thối", "diem": 2, "hoi": 250, "khoi": ["#bca6df", "#d1c0ec", "#a990d0"], "hinh": "khoai"}
 ]

@@ -171,14 +171,6 @@ export function makeScene(host) {
   const blink = ball(tripod, new T.MeshBasicMaterial({ color: '#e288a5' }), 0.045, 0.16, 1.32, 0.14);
   tripod.visible = false;
 
-  /* vòng hơi quanh cô bé */
-  const ring = group(scene), SEG = 72, arc = new T.RingGeometry(1.36, 1.54, SEG, 1, Math.PI / 2, -Math.PI * 2);
-  const ringBack = new T.Mesh(new T.RingGeometry(1.32, 1.58, SEG, 1), new T.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.75, fog: false, side: T.DoubleSide }));
-  const ringFill = new T.Mesh(arc, new T.MeshBasicMaterial({ color: '#b7a0d5', fog: false, side: T.DoubleSide }));
-  ringFill.position.z = 0.02;
-  ring.add(ringBack, ringFill);
-  ring.visible = false;
-
   /* giờ trong ngày */
   let time = TIMES.sang;
   const tint = new T.Color(), aim = new T.Vector3(), windows = [mat('#93b0d3'), mat('#e8f1fb')];
@@ -188,7 +180,7 @@ export function makeScene(host) {
   let dark = 0, wet = 0, flash = 0;
   const night = new T.Color('#1d2140');
   // effects: { dark, rain, tripod, flashing } tùy tình huống của ván
-  function update(d, t, { busAge, girlX, moving, effects = {}, gas = null }) {
+  function update(d, t, { busAge, girlX, moving, effects = {} }) {
     const k = Math.min(1, d * 2.5);
     dark += ((effects.dark || 0) - dark) * Math.min(1, d * 16);
     wet += ((effects.rain || 0) - wet) * Math.min(1, d * 4);
@@ -198,13 +190,6 @@ export function makeScene(host) {
     if (rain.visible) { rain.material.opacity = 0.16 + wet * 0.5; rainShape.setDrawRange(0, Math.round(130 + wet * 390) * 2); rain.position.y = -(t * (9 + wet * 7)) % 9 * moving; }
     tripod.visible = !!effects.tripod;
     blink.visible = effects.tripod === 'dem' ? t * 6 % 1 < 0.5 : true;
-    ring.visible = gas != null;
-    if (gas != null) {
-      ring.position.set(girlX, 1.62, 1.75);
-      arc.setDrawRange(0, Math.round(Math.min(1, gas / 100) * SEG) * 6);
-      ringFill.material.color.set(gas > 78 ? '#d4577f' : gas > 55 ? '#d79ac0' : '#a58fd0');
-      ring.scale.setScalar(gas > 78 ? 1 + Math.sin(t * 14) * 0.025 * moving : 1);
-    }
     scene.background.lerp(tint.set(time[0]), k);
     scene.fog.color.lerp(tint.set(time[1]), k);
     sky.color.lerp(tint.set(time[2]), k); ease(sky, 'intensity', time[3] * lit + flash * 1.1, d, dark > 0.05 || flash ? 22 : 9);
@@ -253,10 +238,7 @@ export function makeScene(host) {
   const shot = document.createElement('canvas'), at = new T.Vector3();
   shot.width = 300; shot.height = 260;
   const snap = x => {
-    const ringOn = ring.visible;
-    ring.visible = false;
     renderer.render(scene, camera);
-    ring.visible = ringOn;
     const c = renderer.domElement, w = c.width, sw = w * 0.86, sh = sw * 260 / 300;
     at.set(x, 1.75, 1.2).project(camera);
     const sx = Math.max(0, Math.min(w - sw, (at.x + 1) / 2 * w - sw / 2)), sy = Math.max(0, Math.min(c.height - sh, (1 - at.y) / 2 * c.height - sh / 2));

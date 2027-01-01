@@ -2,7 +2,7 @@
 
 Cô bé đang chờ xe buýt mà bụng đầy hơi. Mỗi ván là một tình huống khác nhau: canh đúng lúc để xả, đừng để ai biết!
 
-**Cách chơi:** kéo để đi, giữ để xả, thả để ngừng. Trụ 1 phút tới khi xe đến.
+**Cách chơi:** kéo để đi, giữ để xả, thả để ngừng. Trụ tới khi xe đến, mỗi ván 30 đến 50 giây.
 
 **Tín hiệu:** viền màn hình xanh thì xả, viền hồng thì nhịn.
 

@@ -1,6 +1,6 @@
 [
-  {"id": "sang", "ten": "Bến buổi sáng", "cau": "Nghe tiếng ồn thì xả!", "gio": "sang"},
-  {"id": "anh", "ten": "Một hai ba, cười!", "cau": "Hô “Ba!” thì xả!", "gio": "trua", "pha": [
+  {"id": "sang", "ten": "Bến buổi sáng", "thoiGian": 30, "cau": "Nghe tiếng ồn thì xả!", "gio": "sang"},
+  {"id": "anh", "ten": "Một hai ba, cười!", "thoiGian": 35, "cau": "Hô “Ba!” thì xả!", "gio": "trua", "pha": [
     {"id": "cho", "giay": [0.5, 1.3], "tinHieu": "thuong"},
     {"id": "mot", "giay": [0.75, 0.75], "tinHieu": "cho", "chu": "Một…"},
     {"id": "hai", "giay": [0.75, 0.75], "tinHieu": "cho", "chu": "Hai…"},
@@ -9,18 +9,18 @@
     {"id": "xong", "giay": [0.9, 0.9], "tinHieu": "sap"},
     {"id": "nhin", "giay": [0.9, 1.3], "tinHieu": "nguy", "ai": "caben", "chu": "Mùi gì vậy?"}
   ]},
-  {"id": "den", "ten": "Đèn xanh đèn đỏ", "cau": "Bạn quay lưng thì xả!", "gio": "chieu", "pha": [
+  {"id": "den", "ten": "Đèn xanh đèn đỏ", "thoiGian": 40, "cau": "Bạn quay lưng thì xả!", "gio": "chieu", "pha": [
     {"id": "lung", "giay": [1.3, 3.2], "tinHieu": "an", "chu": "Đèn xanh…"},
     {"id": "sap", "giay": [0.6, 0.6], "tinHieu": "sap", "chu": "Đèn…"},
     {"id": "nhin", "giay": [1.3, 2.4], "tinHieu": "nguy", "ai": "friend", "chu": "Đỏ!"}
   ]},
-  {"id": "mua", "ten": "Trú mưa", "cau": "Mưa to thì xả!", "gio": "mua", "pha": [
+  {"id": "mua", "ten": "Trú mưa", "thoiGian": 45, "cau": "Mưa to thì xả!", "gio": "mua", "pha": [
     {"id": "to", "giay": [1.5, 3], "tinHieu": "an", "chu": "Ào ào ào!"},
     {"id": "sap", "giay": [0.7, 0.7], "tinHieu": "sap"},
     {"id": "ngot", "giay": [1.8, 3], "tinHieu": "nguy", "ai": "mot", "chu": "Tí tách…"},
     {"id": "sam", "giay": [1.2, 1.2], "tinHieu": "an", "chu": "Ầm!", "tiLe": 0.35}
   ]},
-  {"id": "dien", "ten": "Cúp điện", "cau": "Đèn tắt thì xả!", "gio": "toi", "pha": [
+  {"id": "dien", "ten": "Cúp điện", "thoiGian": 50, "cau": "Đèn tắt thì xả!", "gio": "toi", "pha": [
     {"id": "sang", "giay": [1.3, 2.3], "tinHieu": "nguy", "ai": "mot"},
     {"id": "saptat", "giay": [0.6, 0.6], "tinHieu": "cho"},
     {"id": "tat", "giay": [1.4, 2.8], "tinHieu": "an", "chu": "Phụt!"},

@@ -89,7 +89,7 @@ async function start() {
     $('tip').textContent = 'Kéo để đi, giữ để xả';
     $('tip').classList.remove('off');
     $('introIcon').innerHTML = SCENE[s.id];
-    $('introName').textContent = s.ten;
+    $('introName').textContent = `${s.ten} (${s.thoiGian} giây)`;
     $('introText').textContent = s.cau;
     introLeft = 2.2;
     shownSignal = game.dataset.signal = ''; $('signal').hidden = true;
@@ -105,7 +105,7 @@ async function start() {
     $('points').textContent = points;
     if (won) { store.stars[i] = Math.max(store.stars[i] || 0, got); if (record) store.best[i] = points; }
     $('best').textContent = won && record ? 'Kỷ lục mới!' : `Kỷ lục: ${store.best[i] || 0}`;
-    $('endWhy').textContent = last.result === 'no' ? 'Vòng hơi đầy 100. Thấy viền xanh là xả ngay nhé' : last.result === 'bat' ? 'Hết 3 tim. Viền hồng nháy là phải thả tay'
+    $('endWhy').textContent = last.result === 'no' ? 'Thanh hơi đầy 100. Thấy viền xanh là xả ngay nhé' : last.result === 'bat' ? 'Hết 3 tim. Viền hồng nháy là phải thả tay'
       : got === 3 ? 'Trọn vẹn 3 sao!' : last.hearts < rules.tim ? 'Giữ đủ 3 tim để thêm 1 sao' : 'Đứng cạnh chú ngủ gật mà xả 2 lần để thêm 1 sao';
     $('gift').textContent = got === 3 ? 'Quà: thêm 1 lượt Còi' : '';
     if (got === 3) store.horns++;
@@ -210,8 +210,10 @@ async function start() {
   function hud() {
     const gas = Math.round(Math.min(100, round.gas));
     $('gasNo').textContent = gas;
-    $('gasNo').setAttribute('aria-label', `Hơi trong bụng ${gas} trên 100`);
-    $('gasNo').classList.toggle('danger', gas > 78);
+    $('gas').style.width = gas + '%';
+    $('gas').style.backgroundColor = gas > 78 ? '#d4577f' : gas > 55 ? '#d79ac0' : '#a58fd0';
+    $('gasBar').setAttribute('aria-label', `Hơi trong bụng ${gas} trên 100`);
+    $('gasBar').classList.toggle('danger', gas > 78);
     $('horn').classList.toggle('hint', gas > 80 && !usedHorn && store.horns > 0);
     $('clock').textContent = Math.max(0, Math.ceil(round.left));
     $('blame').textContent = `Đổ tội ${Math.min(2, round.blamed)}/2`;
@@ -229,7 +231,6 @@ async function start() {
     if (text) $('cue').textContent = text;
     $('cue').classList.toggle('on', !!text);
     world.sign.visible = screen !== 'home' && !text;       // nhường chỗ cho chữ lớn
-    pin($('gasNo'), girl.root.position.x + 1.05, 2.6, 1.75);
     const el = $('shout');
     if (!on || !n || n.kind === 'horn') { el.style.opacity = 0; return; }
     el.textContent = n.on ? rules.tieng[n.kind].chu : '…';
@@ -294,7 +295,7 @@ async function start() {
     people.update(d, t, { round: inPlay ? round : null, scene: screen === 'home' ? null : place().id, girlX: x, stink, moving });
     // Xe buýt của cô bé luôn tới đúng lúc hết giờ
     const coming = inPlay && round.left < 2 && round.busAge > 11;
-    world.update(d, t, { busAge: !inPlay ? null : coming ? Math.max(0, 2 - round.left) : round.busAge, girlX: x, moving, effects: fx, gas: inPlay ? round.gas : null });
+    world.update(d, t, { busAge: !inPlay ? null : coming ? Math.max(0, 2 - round.left) : round.busAge, girlX: x, moving, effects: fx });
     if (inPlay) labels();
     if (snapIn >= 0 && inPlay && (snapIn -= d) < 0) { photo = world.snap(x); photoText = snapNext; }
     world.render();

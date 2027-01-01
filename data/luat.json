@@ -1,11 +1,10 @@
 {
-  "thoiGian": 60,
   "bung": {"dauVan": 40, "toiDa": 100, "xaMoiGiay": 15},
   "tim": 3,
   "matTim": {"biNhinGiay": 0.4, "toTiengGiay": 0.9, "nguoiMoiGiay": 0.12, "mienGiay": 2},
   "diem": {"thuong": 1, "anToan": 2, "doToi": 3},
   "chuNguGat": {"x": -2.3, "ganDuoi": 1.4, "doToiThiThuc": 2, "thucTrongGiay": 5, "nhinXa": 1.9},
-  "nguoiNhin": {"ai": ["lady", "gran", "boy"], "lanDau": 4, "nghi": [3.5, 6], "baoTruoc": 1, "nhinGiay": 1.6, "nhuongTieng": 1},
+  "nguoiNhin": {"ai": ["lady", "gran", "boy"], "lanDau": 3, "nghi": [3.5, 6], "baoTruoc": 1, "nhinGiay": 1.6, "nhuongTieng": 1},
   "tieng": {
     "nghi": [0.8, 2.4],
     "dog": {"bao": 0.9, "dai": 2.1, "chu": "Gâu gâu!"},

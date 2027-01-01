@@ -1,7 +1,7 @@
 # Nội dung game Thả bom thúi
 
 
-Người chơi vào vai một cô bé đánh rắm ở bến xe buýt sao cho không ai biết là mình. Làm nhiệm vụ và lên level thì được thưởng lượt hỗ trợ như tiếng còi, tiếng mưa, tiếng sấm để che tiếng rắm. Game dành cho cả trẻ em và người lớn, chạy trên web, chơi bằng một ngón tay, mỗi ván khoảng 1 phút.
+Người chơi vào vai một cô bé đánh rắm ở bến xe buýt sao cho không ai biết là mình. Làm nhiệm vụ và lên level thì được thưởng lượt hỗ trợ như tiếng còi, tiếng mưa, tiếng sấm để che tiếng rắm. Game dành cho cả trẻ em và người lớn, chạy trên web, chơi bằng một ngón tay, mỗi ván 30 đến 50 giây, ván dễ thì ngắn hơn.
 
 ## Một ván chơi
 
@@ -14,7 +14,7 @@ Cái vui nằm ở ba việc: đi tới đúng chỗ, canh đúng lúc và đổ
 5. Thả tay để ngừng ngay khi tiếng ồn tắt hoặc có người quay sang nhìn.
 6. Không chờ được thì bấm một lượt hỗ trợ.
 
-**Qua ván:** trụ được 1 phút tới khi xe đến.
+**Qua ván:** trụ được tới khi xe đến.
 
 **Thua ván** khi một trong hai điều này xảy ra:
 
@@ -25,11 +25,11 @@ Cái vui nằm ở ba việc: đi tới đúng chỗ, canh đúng lúc và đổ
 
 Bụng chứa tối đa 100 hơi và tự đầy dần trong suốt ván. Đầu ván bụng đã có sẵn 40 hơi, tính trong số hơi của món ăn. Người chơi phải xả bớt để bụng không chạm 100. Mỗi lần xả vừa giảm hơi vừa được điểm.
 
-| Lượng hơi của món | Tổng hơi trong 1 phút | Phải xả ít nhất |
+| Lượng hơi của món | Tổng hơi trong cả ván | Phải xả ít nhất |
 | --- | --- | --- |
-| Ít | 200 đến 230 | khoảng 100 đến 130 |
-| Vừa | 275 đến 285 | khoảng 175 đến 185 |
-| Nhiều | 290 | khoảng 190 |
+| Ít | 165 đến 180 | khoảng 65 đến 80 |
+| Vừa | 205 đến 230 | khoảng 105 đến 130 |
+| Nhiều | 250 | khoảng 150 |
 | Rất nhiều | 330 | khoảng 231 |
 
 | Mùi của món | Điểm cho mỗi hơi xả ra |
@@ -58,13 +58,13 @@ Mắt lim dim màu tím là sắp nhìn, mắt mở màu hồng là đang nhìn.
 
 Mỗi ván là một tình huống đời thường, có nhịp riêng. Món ăn chỉ quyết định bụng đầy nhanh hay chậm.
 
-| Ván | Tình huống | Lúc xả | Lúc phải nhịn |
-| --- | --- | --- | --- |
-| 1 | Bến buổi sáng | Chó sủa, điện thoại reo, xe buýt thắng | Có người ngẩng lên nhìn |
-| 2 | Một hai ba, cười! | Hô “Ba!”, cả bến nhìn máy ảnh | Chụp xong, mọi người nhìn quanh. Coi chừng đếm “Hai rưỡi” |
-| 3 | Đèn xanh đèn đỏ | Bạn thân quay lưng, úp mặt đếm | Bạn quay phắt lại |
-| 4 | Trú mưa | Mưa to hoặc có sấm | Mưa ngớt, bến yên tĩnh |
-| 5 | Cúp điện | Đèn tắt, không ai thấy gì | Đèn sáng lại |
+| Ván | Tình huống | Lúc xả | Lúc phải nhịn | Thời gian |
+| --- | --- | --- | --- | --- |
+| 1 | Bến buổi sáng | Chó sủa, điện thoại reo, xe buýt thắng | Có người ngẩng lên nhìn | 30 giây |
+| 2 | Một hai ba, cười! | Hô “Ba!”, cả bến nhìn máy ảnh | Chụp xong, mọi người nhìn quanh. Coi chừng đếm “Hai rưỡi” | 35 giây |
+| 3 | Đèn xanh đèn đỏ | Bạn thân quay lưng, úp mặt đếm | Bạn quay phắt lại | 40 giây |
+| 4 | Trú mưa | Mưa to hoặc có sấm | Mưa ngớt, bến yên tĩnh | 45 giây |
+| 5 | Cúp điện | Đèn tắt, không ai thấy gì | Đèn sáng lại | 50 giây |
 
 **Tín hiệu chung:** viền màn hình xanh là xả được, viền hồng là phải nhịn, viền hồng nháy là sắp hết an toàn. Đầu ván có một thẻ hình và một câu nói luật của ván đó.
 

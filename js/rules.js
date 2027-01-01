@@ -10,7 +10,7 @@ export class Round {
   constructor({ food, number, scene, rules, rng = Math.random }) {
     Object.assign(this, { food, number, scene, rules, rng });
     this.t = 0;
-    this.left = rules.thoiGian;
+    this.long = this.left = scene.thoiGian;   // mỗi ván dài ngắn khác nhau
     this.gas = rules.bung.dauVan;
     this.hearts = rules.tim;
     this.points = 0;
@@ -53,7 +53,7 @@ export class Round {
     const R = this.rules;
     this.t += d;
     this.left -= d;
-    this.gas += (this.food.hoi - R.bung.dauVan) / R.thoiGian * d;
+    this.gas += (this.food.hoi - R.bung.dauVan) / this.long * d;
     this.busAge += d;
     this.blameTime = Math.max(0, this.blameTime - d);
     this.immune = Math.max(0, this.immune - d);
